@@ -1,130 +1,324 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* ==========================================================================
+   SURÍ FURNISHING & DESIGN — original design system
+   A Costa Rican furnishing atelier. Warm neutrals, natural materials,
+   editorial typography, quiet luxury. Not a SaaS template.
+   Principles borrowed (abstracted, never copied) from reference:
+   warm paper background, large confident type, generous rhythm.
+   ========================================================================== */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+@theme {
+  /* ---- Palette: espresso · wood · linen · clay ---- */
+  --color-bone: #f5f1e9;        /* page background — warm paper */
+  --color-paper: #fbf9f4;       /* raised surfaces / cards */
+  --color-linen: #ece5d7;       /* alternating section wash */
+  --color-stone: #d7ccb9;       /* dividers, hairlines, woven edges */
+  --color-sand: #8a7d6b;        /* captions, metadata, muted text (light bg) */
+  --color-bark: #4a3e32;        /* mid wood — secondary heads */
+  --color-ink: #221e19;         /* primary text / headings */
+  --color-clay: #9a6a47;        /* warm terracotta — accent on light bg */
+  --color-clay-deep: #7d5335;   /* accent pressed / hover on light */
+  --color-olive: #5b5d44;       /* secondary accent */
+
+  /* Espresso system — dark header, mobile menu, footer */
+  --color-espresso: #241b18;    /* deep espresso ground */
+  --color-espresso-700: #322520;/* raised panel on espresso */
+  --color-cream: #f7f2ea;       /* warm cream text on dark */
+  --color-mist: #cfc0ae;        /* muted text on dark */
+  --color-clay-warm: #c49a72;   /* hover accent on dark bg */
+  --color-clay-gold: #b8875f;   /* secondary accent on dark */
+
+  /* ---- Type families: TWO only (wired to next/font variables) ----
+     Cormorant Garamond (display serif) + Instrument Sans (everything else,
+     incl. nav + labels). `--font-mono` points at the sans — no third family. */
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Fluid editorial type scale (clamp-based) ---- */
+  --text-eyebrow: 0.72rem;
+  --text-eyebrow--line-height: 1.1;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  /* ---- Motion system ---- */
+  --ease-suri: cubic-bezier(0.22, 1, 0.36, 1);   /* soft, expensive settle */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-fast: 180ms;      /* hover color / small shifts */
+  --dur-standard: 280ms;  /* underlines, arrows, surface */
+  --dur-slow: 420ms;      /* section reveals, sticky header */
+
+  /* ---- Radius: soft, not pill. Crafted, not techy ---- */
+  --radius-suri: 2px;
+  --radius-suri-lg: 4px;
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
+/* ==========================================================================
+   Base
+   ========================================================================== */
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
-    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.1875rem);
+    line-height: 1.62;
+    letter-spacing: -0.003em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  /* Comfortable measure for long-form paragraphs */
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-clay);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Consistent, quiet horizontal rules */
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-stone);
+  }
+}
+
+/* ==========================================================================
+   Editorial helpers
+   ========================================================================== */
+@layer components {
+  /* ---- Type hierarchy (fluid, editorial) — Cormorant at weight 500 ---- */
+  .type-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(3rem, 1.6rem + 7vw, 7.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+  }
+  .type-h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 1.5rem + 4.6vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.012em;
+  }
+  .type-h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.1rem, 1.4rem + 3.1vw, 3.85rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .type-h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 1.25rem + 1.7vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.008em;
+  }
+  .type-lead {
+    font-family: var(--font-sans);
+    font-size: clamp(1.075rem, 0.98rem + 0.55vw, 1.3rem);
+    line-height: 1.6;
+    letter-spacing: -0.004em;
+    color: var(--color-bark);
+  }
+  .type-caption {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    letter-spacing: 0;
+    color: var(--color-sand);
+  }
+
+  /* Small tracked label — section eyebrows, material notes, indices.
+     Reduced tracking (Instrument), refined, not shouty. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-clay);
+    font-weight: 600;
+  }
+
+  .spec-note {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--color-sand);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .contact-field {
+    width: 100%;
+    border: 1px solid var(--color-stone);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.95rem 1rem;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color var(--dur-fast) ease;
+  }
+  .contact-field:focus {
+    border-color: var(--color-olive);
+  }
+  .contact-field::placeholder {
+    color: var(--color-sand);
+  }
+
+  /* Editorial page shell — generous, asymmetric-friendly gutters */
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .shell-tight {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  /* Underline that grows from the left on hover — text links */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    transition: background-size var(--dur-slow) var(--ease-suri);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Nav link — color shift + a bottom line that reveals from the left.
+     Add `data-active` for the current page (line stays, accent colour). */
+  .nav-link {
+    position: relative;
+    color: inherit;
+    transition: color var(--dur-fast) var(--ease-out-quart);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.35em;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-standard) var(--ease-suri);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Surface lift — service rows, image blocks. Calm, small. */
+  .hover-lift {
+    transition:
+      transform var(--dur-standard) var(--ease-suri),
+      box-shadow var(--dur-standard) var(--ease-suri);
+  }
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Image inside a hover group — gentle zoom, no more than 1.03 */
+  .img-zoom {
+    transition: transform 700ms var(--ease-suri);
+  }
+  .group:hover .img-zoom {
+    transform: scale(1.03);
+  }
+
+  /* ---- Entrance reveals (CSS-driven) ----
+     Pure CSS so they are bulletproof: content ends visible for everyone, and
+     the reduced-motion @media below makes them instant (never stuck hidden,
+     no hydration coupling, no IntersectionObserver dependency). */
+  .reveal-up {
+    animation: suri-reveal-up 0.8s var(--ease-suri) both;
+  }
+  .reveal-fade {
+    animation: suri-reveal-fade 0.9s var(--ease-suri) both;
+  }
+  /* image "mask" reveal: a soft clip-open + settle from a slight scale */
+  .reveal-mask {
+    animation: suri-reveal-mask 1.1s var(--ease-suri) both;
+  }
+}
+
+@keyframes suri-reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes suri-reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes suri-reveal-mask {
+  from { opacity: 0; clip-path: inset(0 0 16% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+/* ==========================================================================
+   Paper grain — a faint organic texture over flat washes so the site
+   reads like printed matter, not a flat AI gradient. Very subtle.
+   ========================================================================== */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Reduced motion — honour the OS preference everywhere.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
